@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b100d">
+  <meta name="description" content="MotionZ Pro — AI-assisted motion video workspace">
+  <title>MotionZ Pro — Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="MotionZ Pro home">
+        <span class="brand-mark">M<span>Z</span></span>
+        <span class="brand-name">MOTIONZ <b>PRO</b><small>CREATIVE STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="studio"><span>✳</span> Create video <i>NEW</i></button>
+        <button class="nav-item" data-view="projects"><span>▤</span> My projects</button>
+      </nav>
+      <div class="workspace-label second-label">PREFERENCES</div>
+      <nav class="nav">
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon">✦</div>
+          <strong>Your creative space</strong>
+          <p>Build your next motion story.</p>
+          <button class="outline-btn" data-view="studio">Open studio <span>↗</span></button>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">M</div><div><b>MotionZ Creator</b><small>Free workspace</small></div><span class="dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="crumbTitle">Dashboard</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="saved-label">All changes local</span><button class="help-btn" id="helpBtn">? <span>Help</span></button><div class="avatar small-avatar">M</div></div>
+      </header>
+
+      <section class="view active-view" id="dashboardView">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="pulse"></span> YOUR CREATIVE WORKSPACE</div><h1>Make something <em>moving.</em></h1><p class="subhead">Turn your ideas, voice and words into a visual story.</p></div>
+          <button class="primary-btn" data-view="studio"><span>＋</span> Create new video</button>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-copy"><span class="pill">MOTIONZ STUDIO <b>01</b></span><h2>Your next story<br>starts <em>here.</em></h2><p>Build a storyboard, shape each scene and prepare your video in one focused workspace.</p><button class="lime-btn" data-view="studio">Start creating <span>↗</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-frame"><div class="frame-top"><span></span><span></span><span></span></div><div class="art-sun"></div><div class="art-mountain m1"></div><div class="art-mountain m2"></div><div class="art-caption">IDEAS IN MOTION<span>— 001</span></div></div><div class="floating-tag tag-a">✦ STORYBOARD</div><div class="floating-tag tag-b">▶ PREVIEW READY</div></div>
+        </div>
+        <div class="section-heading"><div><h3>Workspace overview</h3><p>A quick look at your creative activity.</p></div><span class="muted">FREE WORKSPACE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>PROJECTS</span><span class="stat-icon">▤</span></div><strong id="projectCount">0</strong><small>Your saved projects</small></article>
+          <article class="stat-card"><div class="stat-top"><span>SCENES CREATED</span><span class="stat-icon">▧</span></div><strong id="sceneCount">0</strong><small>Across your projects</small></article>
+          <article class="stat-card"><div class="stat-top"><span>WORKSPACE</span><span class="stat-icon">✳</span></div><strong class="free-word">FREE</strong><small>No paid plan connected</small></article>
+        </div>
+        <div class="section-heading recent-heading"><div><h3>Recent projects</h3><p>Your latest video work appears here.</p></div><button class="text-btn" data-view="projects">View all ↗</button></div>
+        <div class="empty-state"><div class="empty-symbol">✳</div><h3>Your canvas is waiting</h3><p>Create your first project to start building scenes.</p><button class="outline-btn" data-view="studio">Create a project <span>＋</span></button></div>
+        <footer>© 2026 MotionZ Pro <span>Designed for ideas in motion.</span></footer>
+      </section>
+
+      <section class="view" id="studioView">
+        <div class="page-heading"><div><div class="eyebrow">MOTIONZ STUDIO / NEW PROJECT</div><h1>Create your <em>video.</em></h1><p class="subhead">Start with a voice recording, a script or a simple idea.</p></div><span class="step-badge">STEP 01 — INPUT</span></div>
+        <div class="studio-layout">
+          <div class="studio-main">
+            <div class="panel">
+              <div class="panel-heading"><div class="number">01</div><div><h3>Project details</h3><p>Give your new story a name.</p></div></div>
+              <label class="field-label" for="projectName">PROJECT NAME</label><input id="projectName" class="text-input" maxlength="70" placeholder="e.g. A story about new beginnings">
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><div class="number">02</div><div><h3>Voice & audio</h3><p>Upload an audio file to use as your narration reference.</p></div></div>
+              <label class="upload-zone" for="audioFile"><span class="upload-icon">⇧</span><b>Drop your audio here or <em>browse files</em></b><small>MP3, WAV, M4A, AAC · Browser file limit applies</small><input id="audioFile" type="file" accept="audio/*"></label>
+              <div class="audio-preview hidden" id="audioPreview"><div class="audio-file-icon">♫</div><div class="audio-meta"><b id="audioName">audio.mp3</b><small id="audioSize">Audio selected</small></div><audio id="audioPlayer" controls></audio><button class="icon-btn" id="removeAudio" title="Remove audio">×</button></div>
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><div class="number">03</div><div><h3>Your script or idea</h3><p>Paste a script or describe the video you want to create.</p></div></div>
+              <textarea id="scriptInput" class="script-input" maxlength="12000" placeholder="Write your narration, paste a script, or describe your video idea..."></textarea>
+              <div class="textarea-bottom"><span id="charCount">0 / 12,000</span><button class="text-btn" id="sampleBtn">Use sample script ↗</button></div>
+              <div class="ai-row"><div><span class="ai-spark">✦</span><b>AI storyboard assistant</b><small>Uses your configured Gemini API on the server.</small></div><button class="outline-btn" id="aiBtn">Generate scenes <span>✦</span></button></div>
+              <p class="notice" id="aiNotice">AI requires a Gemini API key configured as a Cloudflare Worker secret. Your key must never be placed in browser code.</p>
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><div class="number">04</div><div><h3>Video preferences</h3><p>Choose a starting format and visual direction.</p></div></div>
+              <label class="field-label">ASPECT RATIO</label>
+              <div class="choice-grid ratio-grid"><button class="choice selected" data-ratio="9:16"><span class="ratio-icon vertical"></span><b>9:16</b><small>Shorts / Reels</small></button><button class="choice" data-ratio="16:9"><span class="ratio-icon horizontal"></span><b>16:9</b><small>YouTube</small></button><button class="choice" data-ratio="1:1"><span class="ratio-icon square"></span><b>1:1</b><small>Square feed</small></button></div>
+              <label class="field-label spaced-label">ANIMATION DIRECTION</label>
+              <div class="choice-grid style-grid"><button class="choice selected" data-style="Bold Kinetic"><span class="style-swatch swatch-one">Aa</span><b>Bold Kinetic</b></button><button class="choice" data-style="Cinematic Grid"><span class="style-swatch swatch-two">▥</span><b>Cinematic Grid</b></button><button class="choice" data-style="Clean Explainer"><span class="style-swatch swatch-three">◫</span><b>Clean Explainer</b></button><button class="choice" data-style="Warm Paper"><span class="style-swatch swatch-four">✳</span><b>Warm Paper</b></button><button class="choice" data-style="Classic Motion"><span class="style-swatch swatch-five">MZ</span><b>Classic Motion</b></button></div>
+            </div>
+            <div class="studio-actions"><button class="outline-btn" data-view="dashboard">Cancel</button><button class="primary-btn" id="buildBtn">Build storyboard <span>→</span></button></div>
+          </div>
+          <aside class="studio-aside"><div class="aside-preview"><div class="preview-head"><span>LIVE CANVAS</span><span class="live-dot">●</span></div><div class="preview-canvas" id="previewCanvas"><div class="preview-shape"></div><span class="preview-kicker">YOUR STORY</span><b>IDEAS<br>IN <em>MOTION.</em></b><small>SCENE PREVIEW · 001</small></div><div class="preview-foot"><span id="previewRatio">9:16 FORMAT</span><span id="previewStyle">BOLD KINETIC</span></div></div><div class="tip-card"><span>✦ CREATOR TIP</span><p>A clear script makes it easier to split your story into scenes. Try one main idea per paragraph.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="projectsView">
+        <div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>My <em>projects.</em></h1><p class="subhead">Projects saved in this browser.</p></div><button class="primary-btn" data-view="studio">＋ New project</button></div>
+        <div class="project-list" id="projectList"><div class="empty-state"><div class="empty-symbol">▤</div><h3>No projects yet</h3><p>Your saved storyboards will appear here.</p><button class="outline-btn" data-view="studio">Create your first project</button></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE PREFERENCES</div><h1>Your <em>settings.</em></h1><p class="subhead">Manage this browser workspace.</p></div></div>
+        <div class="panel settings-panel"><h3>Account connection</h3><p class="muted">This starter version runs without a user account. Supabase authentication can be connected after its project credentials are configured.</p><div class="setting-row"><div><b>Google sign-in</b><small>Not configured</small></div><span class="tag-muted">NOT CONNECTED</span></div><div class="setting-row"><div><b>AI storyboard</b><small>Cloudflare Worker secret required</small></div><span class="tag-muted">OPTIONAL</span></div><div class="setting-row"><div><b>Project storage</b><small>Saved locally in this browser</small></div><span class="tag-muted">LOCAL</span></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
