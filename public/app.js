@@ -3,7 +3,13 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 let selectedRatio = "9:16";
 let selectedStyle = "Bold Kinetic";
 let audioUrl = null;
-let projects = JSON.parse(localStorage.getItem("motionzProjects") || "[]");
+let projects = [];
+try { projects = JSON.parse(localStorage.getItem("motionzProjects") || "[]"); } catch { projects = []; }
+let editingProjectId = null;
+function safeSave() {
+  try { localStorage.setItem("motionzProjects", JSON.stringify(projects)); return true; }
+  catch { toast("Browser storage is full. Export your projects and remove large data."); return false; }
+}
 
 function toast(message) {
   const el = $("#toast"); el.textContent = message; el.classList.add("show");
@@ -90,7 +96,7 @@ $("#buildBtn").addEventListener("click", () => {
   projects.unshift(project); persist(); toast("Storyboard saved in this browser.");
   renderProjects(); showView("projects");
 });
-function persist() { localStorage.setItem("motionzProjects", JSON.stringify(projects)); }
+function persist() { safeSave(); }
 function updateStats() {
   $("#projectCount").textContent = projects.length;
   $("#sceneCount").textContent = projects.reduce((n,p)=>n+(p.scenes?.length||0),0);
@@ -100,7 +106,7 @@ function renderProjects() {
   if (!projects.length) {
     list.innerHTML = `<div class="empty-state"><div class="empty-symbol">▤</div><h3>No projects yet</h3><p>Your saved storyboards will appear here.</p><button class="outline-btn" data-view="studio">Create your first project</button></div>`;
   } else {
-    list.innerHTML = projects.map(p => `<article class="project-row"><div><b>${escapeHtml(p.name)}</b><small>${new Date(p.createdAt).toLocaleDateString()} · ${p.scenes.length} scenes · ${p.ratio} · ${escapeHtml(p.style)}</small></div><button data-open="${p.id}">View storyboard ↗</button></article>`).join("");
+    list.innerHTML = projects.map(p => `<article class="project-row"><div><b>${escapeHtml(p.name)}</b><small>${new Date(p.createdAt).toLocaleDateString()} · ${(p.scenes||[]).length} scenes · ${escapeHtml(p.ratio||'9:16')} · ${escapeHtml(p.style||'')}</small></div><div class="project-actions"><button data-edit="${p.id}">Edit scenes</button><button data-export="${p.id}">Export JSON</button><button data-open="${p.id}">Preview ↗</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></article>`).join("");
   }
   updateStats();
 }
@@ -115,4 +121,35 @@ $("#projectList").addEventListener("click", e => {
     w.document.close();
   } else toast("Allow pop-ups to open the storyboard.");
 });
+
+function openSceneEditor(project) {
+  editingProjectId = project.id;
+  $("#sceneModalTitle").textContent = project.name;
+  $("#sceneModalMeta").textContent = `${project.scenes.length} scenes · ${project.ratio} · ${project.style}`;
+  renderSceneEditor(project.scenes);
+  $("#sceneModal").classList.remove("hidden");
+}
+function renderSceneEditor(scenes) {
+  $("#sceneEditorList").innerHTML = scenes.map((scene, index) => `<article class="scene-edit-card" data-scene-index="${index}"><div class="scene-edit-top"><b>SCENE ${index+1}</b><button class="danger-btn" data-remove-scene="${index}">Remove</button></div><label>Duration (seconds)<input class="text-input scene-duration" type="number" min="1" max="120" value="${Number(scene.durationSeconds)||5}"></label><label>Narration<textarea class="script-input scene-narration" rows="2">${escapeHtml(scene.narration||'')}</textarea></label><label>Visual direction<textarea class="script-input scene-visual" rows="2">${escapeHtml(scene.visual||'')}</textarea></label></article>`).join("");
+}
+function readEditedScenes() {
+  return $$(".scene-edit-card").map((card, index) => ({id:index+1,durationSeconds:Math.max(1,Math.min(120,Number(card.querySelector('.scene-duration').value)||5)),narration:card.querySelector('.scene-narration').value.trim(),visual:card.querySelector('.scene-visual').value.trim()}));
+}
+function downloadText(filename, text, type='application/json') {
+  const blob = new Blob([text], {type}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("#projectList").addEventListener("click", e => {
+  const edit=e.target.closest('[data-edit]');
+  if(edit){const p=projects.find(x=>x.id===edit.dataset.edit);if(p)openSceneEditor(p);return;}
+  const del=e.target.closest('[data-delete]');
+  if(del){if(!confirm('Delete this project?'))return;projects=projects.filter(x=>x.id!==del.dataset.delete);persist();renderProjects();toast('Project deleted.');return;}
+  const exp=e.target.closest('[data-export]');
+  if(exp){const p=projects.find(x=>x.id===exp.dataset.export);if(p)downloadText(`${(p.name||'motionz-project').replace(/[^a-z0-9-_]+/gi,'-')}.json`,JSON.stringify(p,null,2));return;}
+});
+$("#closeSceneModal").addEventListener('click',()=>$("#sceneModal").classList.add('hidden'));
+$("#sceneModal").addEventListener('click',e=>{if(e.target.id==='sceneModal')$("#sceneModal").classList.add('hidden');});
+$("#addSceneBtn").addEventListener('click',()=>{const p=projects.find(x=>x.id===editingProjectId);if(!p)return;const scenes=readEditedScenes();scenes.push({id:scenes.length+1,durationSeconds:5,narration:'',visual:''});renderSceneEditor(scenes);});
+$("#sceneEditorList").addEventListener('click',e=>{const b=e.target.closest('[data-remove-scene]');if(!b)return;const scenes=readEditedScenes();scenes.splice(Number(b.dataset.removeScene),1);renderSceneEditor(scenes);});
+$("#saveScenesBtn").addEventListener('click',()=>{const p=projects.find(x=>x.id===editingProjectId);if(!p)return;p.scenes=readEditedScenes();persist();$("#sceneModal").classList.add('hidden');renderProjects();updateStats();toast('Scene changes saved.');});
+
 updateStats();
