@@ -48,7 +48,7 @@ $("#removeAudio").addEventListener("click", () => {
   audioUrl = null; $("#audioPlayer").removeAttribute("src"); $("#audioFile").value = "";
   $("#audioPreview").classList.add("hidden");
 });
-$("#scriptInput").addEventListener("input", () => $("#charCount").textContent = `${$("#scriptInput").value.length.toLocaleString()} / 12,000`);
+$("#scriptInput").addEventListener("input", () => { $("#charCount").textContent = `${$("#scriptInput").value.length.toLocaleString()} / 12,000`; window.generatedScenes = null; });
 $("#sampleBtn").addEventListener("click", () => {
   $("#scriptInput").value = "Every great idea begins with a single thought. With focus, creativity and courage, that thought can become something extraordinary. This is your moment to turn imagination into motion.";
   $("#scriptInput").dispatchEvent(new Event("input")); toast("Sample script added.");
@@ -68,12 +68,15 @@ $("#aiBtn").addEventListener("click", async () => {
   $("#aiBtn").disabled = true; $("#aiBtn").textContent = "Working…";
   try {
     const res = await fetch("/api/generate-script", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "AI request failed.");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      const detail = data.error || `AI request failed (HTTP ${res.status}).`;
+      throw new Error(detail);
+    }
     const scenes = Array.isArray(data.result?.scenes) ? data.result.scenes : [];
     if (!scenes.length) throw new Error("AI did not return a scene list. Try a clearer prompt.");
     window.generatedScenes = scenes;
-    toast(`${scenes.length} scenes generated. Build your storyboard to save.`);
+    toast(`${scenes.length} scenes generated with ${data.model || "Gemini"}. Build your storyboard to save.`);
   } catch (err) { toast(err.message); }
   finally { $("#aiBtn").disabled = false; $("#aiBtn").innerHTML = 'Generate scenes <span>✦</span>'; }
 });
