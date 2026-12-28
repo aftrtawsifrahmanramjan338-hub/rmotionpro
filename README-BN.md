@@ -89,3 +89,13 @@ npm run deploy
 - Admin panel, user roles, usage limits and billing (যদি প্রয়োজন হয়)
 
 Free tiers-এর storage, execution time, request, AI quota ও bandwidth সীমা থাকে। বড় অডিও/ভিডিও ফাইলের ক্ষেত্রে browser memory ও device performance সীমাবদ্ধতা বিবেচনা করবে।
+
+
+## Gemini API সংযোগ ও পরীক্ষা
+
+1. Cloudflare Worker-এর Settings → Variables and Secrets-এ `GEMINI_API_KEY` নামে Secret যোগ করুন। Secret-এর value হবে Google AI Studio-এর API key; এটি কখনো frontend ফাইলে রাখবেন না।
+2. GitHub-এ এই ZIP-এর ভেতরের ফাইলগুলো repository root-এ আপলোড করে commit করুন।
+3. Cloudflare-এ নতুন deployment সম্পন্ন হলে `/api/health` খুলে `aiConfigured: true` দেখুন।
+4. Studio-তে একটি ছোট test idea লিখে **Generate scenes** চাপুন। Scene তৈরি হলে **Build storyboard** চাপুন।
+
+ডিফল্ট Gemini মডেল `gemini-3.8-flash`; প্রয়োজনে Worker variable `GEMINI_MODEL` দিয়ে অন্য সমর্থিত মডেল নির্ধারণ করা যায়। API key গোপন রাখুন। Free-tier availability, limits এবং model availability Google account/project অনুযায়ী বদলাতে পারে।

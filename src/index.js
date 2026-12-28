@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return json({ ok: true, app: "MotionZ Pro", message: "API is running" });
+      return json({ ok: true, app: "MotionZ Pro", message: "API is running", aiConfigured: Boolean(env.GEMINI_API_KEY) });
     }
 
     if (url.pathname === "/api/generate-script" && request.method === "POST") {
@@ -24,7 +24,8 @@ export default {
       if (!prompt) return json({ error: "Please provide a script or topic." }, 400);
       if (prompt.length > 12000) return json({ error: "Text is too long." }, 413);
 
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      // Use a currently supported Gemini model by default. You can override it with a GEMINI_MODEL variable.
+      const model = env.GEMINI_MODEL || "gemini-3.8-flash";
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
       try {
@@ -41,7 +42,7 @@ export default {
               }]
             },
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
+            generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096 }
           })
         });
 
